@@ -16,6 +16,8 @@ static inline enum exodus_observation exodus_horizon_observe(
     if (!before.pid || !before.program_id) return EXODUS_OBSERVATION_UNKNOWN;
     if (before.pid == after.pid)
         return before.program_id == title ? EXODUS_OBSERVATION_TARGET_PREEXISTING : EXODUS_OBSERVATION_UNKNOWN;
+    /* A replacement PID for an already present title is ambiguous. */
+    if (before.program_id == title) return EXODUS_OBSERVATION_UNKNOWN;
     return EXODUS_OBSERVATION_TARGET_PRESENT;
 }
 #ifdef __SWITCH__
