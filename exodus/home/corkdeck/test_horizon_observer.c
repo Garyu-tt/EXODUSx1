@@ -9,6 +9,7 @@ int main(void)
     assert(exodus_horizon_observe(2,old,empty)==EXODUS_OBSERVATION_UNKNOWN);
     assert(exodus_horizon_observe(2,empty,next)==EXODUS_OBSERVATION_UNKNOWN);
     assert(exodus_horizon_observe(2,preexisting,preexisting)==EXODUS_OBSERVATION_TARGET_PREEXISTING);
+    assert(exodus_horizon_observe(2,preexisting,next)==EXODUS_OBSERVATION_UNKNOWN);
     assert(exodus_horizon_observe(2,mismatched,preexisting)==EXODUS_OBSERVATION_UNKNOWN);
     assert(exodus_horizon_observe(2,next,old)==EXODUS_OBSERVATION_OTHER);
     assert(exodus_horizon_observe(0,old,next)==EXODUS_OBSERVATION_UNKNOWN);
