@@ -113,7 +113,8 @@ def session(sock,stream,output):
                 summary(rows)
                 print("Server marked repeat unsafe; ending session")
                 return
-            if row.get("fs_status","pass")!="pass":
+            workspace = cmd=="ls" or cmd.startswith(("put ","cat ","rm ","run "))
+            if row.get("fs_status", None if workspace else "pass")!="pass":
                 print("Workspace command failed; stopping batch")
                 break
         if len(rows)>1:summary(rows)
