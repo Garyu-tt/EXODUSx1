@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "scope": "Two synthetic build-command fixtures only; no production source or binary change",
+  "base_commit": "eb12bbad256535212c3a5b8760a8f7698a9d80b5",
+  "published_r02_head": "c686061e355a1355aafcad8f176e1407f58846ab",
+  "ci_failure": {
+    "run_id": 49965785739,
+    "url": "https://github.com/Garyu-tt/EXODUSx1/actions/runs/49965785739",
+    "failed_jobs": [
+      {
+        "job_id": 154011755160,
+        "python": "3.12",
+        "os": "ubuntu-latest"
+      },
+      {
+        "job_id": 154011755104,
+        "python": "3.14",
+        "os": "ubuntu-latest"
+      }
+    ],
+    "tests_per_job": 324,
+    "failures_per_job": 2,
+    "skips_per_job": 8,
+    "cause": "The unchanged temporary build fixtures omitted new R02 visual_presenter.c and nested vector_cache.c inputs."
+  },
+  "independent_corkdeck_ci": {
+    "run_id": 49965785695,
+    "url": "https://github.com/Garyu-tt/EXODUSx1/actions/runs/49965785695",
+    "conclusion": "success"
+  },
+  "review": {
+    "result": "PASS",
+    "scope": "Two test files; existing assertions and skip gates preserved; both new compilation units required by fixture symbol linkage",
+    "sha256": {
+      "test_corkdeck_host_build.py": "597febc849b897c0c7ec64d4151c2140854c1c94400125978a14a8fe950e1d25",
+      "test_corkdeck_switch_build.py": "eb39a5cfa27f5588da28a40bae7cc6d17d9dd6b3598537b286ceaf43055a9d60"
+    }
+  },
+  "local_verification": {
+    "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "tests.test_corkdeck_host_build",
+      "tests.test_corkdeck_switch_build"
+    ],
+    "cases": [
+      {
+        "case": "original-base",
+        "exit_code": 0,
+        "elapsed_seconds": 1.3612540520261973,
+        "passed_without_skips": true,
+        "log_sha256": "f041ac8b6ac10aa66855e6c5466294f6f3de7e216b7d0bca486b5bb832cfd731",
+        "test_sha256": {
+          "test_corkdeck_host_build.py": "116dd6970843da98628291e0b2af55f0347264fd4fe8b1b4534ced96efe246ee",
+          "test_corkdeck_switch_build.py": "ac31379450f804ca1a61d3318e0b8b919fd3ba924d5686f5bb5b1ddf54ed0593"
+        },
+        "build_script_sha256": {
+          "build-host.sh": "a9e3e084495e862b63a334e42556a0dd68b338b1961a35c0dd9a13f4ce1a316e",
+          "build-switch.sh": "0a937d48548ce2def02859d977a3ba81ce8b9e7dd2309c72dcfc4baf7c9fe034"
+        }
+      },
+      {
+        "case": "patched-head",
+        "exit_code": 0,
+        "elapsed_seconds": 1.3230034480802715,
+        "passed_without_skips": true,
+        "log_sha256": "0d31e521369f8a4c2ae89604a166ae7dcc08b00257377244d4d5133744e1b5d3",
+        "test_sha256": {
+          "test_corkdeck_host_build.py": "597febc849b897c0c7ec64d4151c2140854c1c94400125978a14a8fe950e1d25",
+          "test_corkdeck_switch_build.py": "eb39a5cfa27f5588da28a40bae7cc6d17d9dd6b3598537b286ceaf43055a9d60"
+        },
+        "build_script_sha256": {
+          "build-host.sh": "28594eead120df9177aa961790f9ec02ccd8b0a0d275b98d2962addd7c16c295",
+          "build-switch.sh": "744ad053b2b644a081fdf97a76c8c0cf491d14bd8d6747d38ce9876c8df26377"
+        }
+      }
+    ],
+    "tests_per_case": 2,
+    "passed": true
+  },
+  "limits": [
+    "The 324-test matrix has not been rerun locally.",
+    "A new GitHub Actions run must verify the follow-up commit in the original Python 3.12/3.14 matrix.",
+    "The Switch-script fixture uses existing host compiler wrappers and fake packaging tools; it is not an additional NRO or hardware execution.",
+    "Production source, previously built binaries, device state and global tools were not changed."
+  ]
+}
