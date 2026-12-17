@@ -26,6 +26,7 @@ class CorkdeckSwitchBuildTests(unittest.TestCase):
             root = Path(directory)
             shell = root / "exodus/home/corkdeck"
             catalog = root / "exodus/home/ulaunch"
+            visual_native = shell / "visual_r02/design/exoboot-ui-r02/native"
             runtime = root / "exodus/runtime"
             donor = root / "donor"
             donor_source = donor / "horizon-wine/source"
@@ -39,7 +40,7 @@ class CorkdeckSwitchBuildTests(unittest.TestCase):
             libraries = dependencies / "lib"
             headers = root / "json include"
             for path in (shell, catalog, runtime, donor_source, compilers, tools,
-                         nx / "lib", pc, include, libraries, headers):
+                         nx / "lib", pc, include, libraries, headers, visual_native):
                 path.mkdir(parents=True)
             (nx / "switch.specs").touch()
             (headers / "json.hpp").touch()
@@ -54,10 +55,15 @@ class CorkdeckSwitchBuildTests(unittest.TestCase):
                     (directory / source.name).touch()
             for name in ("ui", "audio", "svg", "image"):
                 (donor_source / f"launcher_{name}.c").touch()
+            # Require both presentation objects without loading SDL or production UI code.
+            write(shell / "visual_presenter.c",
+                  "int vector_fixture(void);\nint visual_fixture(void) { return vector_fixture() - 13; }\n")
+            write(visual_native / "vector_cache.c", "int vector_fixture(void) { return 13; }\n")
             write(shell / "settings_preview.c",
                   "#include <fixture.h>\nint measured(void) { return dependency() - 7; }\n")
             write(shell / "library_catalog.cpp",
-                  'extern "C" int measured(void);\nint main() { return measured(); }\n')
+                  'extern "C" int measured(void);\nextern "C" int visual_fixture(void);\n'
+                  'int main() { return measured() || visual_fixture(); }\n')
             write(include / "fixture.h", "int dependency(void);\n")
             source = root / "dependency.c"
             write(source, "int dependency(void) { return 7; }\n")

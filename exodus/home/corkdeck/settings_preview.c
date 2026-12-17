@@ -13,6 +13,8 @@
 #endif
 #include "library_filter.h"
 #include "shell_menu.h"
+#include "visual_navigation.h"
+#include "visual_presenter.h"
 #include "control_metrics.h"
 #include "launcher_image.h"
 #include <stdio.h>
@@ -34,16 +36,10 @@ static void *load_font(const char *path, size_t *size)
     return bytes;
 }
 
-/* Preserve the donor header layout; replace only its fixed product label.
- * Keep the donor's touch hitboxes by supplying plain ASCII button names. */
+/* Shell-owned header. The donor retains input, dialogs and footer hitboxes. */
 static void exodus_header(struct ui *ui, const char *title, const char *context)
 {
-    ui_header(ui, title, context);
-    const int band = UI_HEADER_HEIGHT - 4;
-    SDL_Color opaque = ui->panel;
-    opaque.a = 255;
-    ui_fill(ui, 0, 0, 250, band, opaque);
-    ui_text(ui, ui->normal, 28, (band - TTF_FontHeight(ui->normal)) / 2, "EXODUS", ui->value);
+    exodus_visual_header(ui, title, context);
 }
 
 static void set_row(struct ui_row *row, int group, const char *label,
@@ -409,56 +405,182 @@ static void show_control_center(struct ui *ui)
     }
 }
 
-static void draw_home(struct ui *ui, size_t selection)
+static exv_id home_page_icon(unsigned page)
 {
-    ui_background(ui);
-    exodus_header(ui, "Home", "Gaming Mode");
-    for (size_t n = 0; n < PAGE_COUNT; ++n) {
-        int x = 84, y = 112 + (int)n * 78;
-        ui_panel(ui, x, y, 1112, 70);
-        if (n == selection) ui_outline(ui, x, y, 1112, 70, 6, 3, ui->selection);
-        ui_text(ui, ui->normal, x + 22, y + 9, exodus_pages[n].name, ui->text);
-        ui_text_fit(ui, ui->small, x + 22, y + 40, 1068,
-                    exodus_pages[n].description, ui->dim, 0);
+    static const exv_id icons[PAGE_COUNT] = {
+        EXV_FOLDER, EXV_DEVICE, EXV_SETTINGS, EXV_TERMINAL,
+        EXV_REMOTE, EXV_MACHINE, EXV_EXIT
+    };
+    return page < PAGE_COUNT ? icons[page] : EXV_INFO;
+}
+static const char *home_page_detail(unsigned page)
+{
+    switch (page) {
+    case PAGE_LIBRARY:
+        return "Browse games and installed titles. Select an entry to inspect its details, then confirm before launching.";
+    case PAGE_APPLICATIONS:
+        return "Browse installed Homebrew applications. Missing or invalid applications cannot be launched. You will be asked to confirm before leaving EXODUS.";
+    case PAGE_TERMINAL:
+        return "Open EXODUS Terminal. The application must be installed before it can be started. You will be asked to confirm before leaving EXODUS.";
+    case PAGE_SSH:
+        return "Open EXODUS SSH to choose a server and connect. No network connection starts from this menu. The application must be installed first.";
+    case PAGE_RUNTIME:
+        return "Open the installed Windows Runtime launcher. You will be asked to confirm before leaving EXODUS. An unavailable runtime leaves this screen open.";
+    case PAGE_SETTINGS:
+        return "View battery, network and system information. Missing readings are marked as unavailable. This section is read-only.";
+    default: return "Choose a section to inspect its existing functions.";
     }
-    const struct ui_hint hints[] = {{UI_A, "A: Open"}, {UI_PLUS, "+: Control Center"}, {UI_B, "B: Exit"}};
-    ui_footer(ui, hints, 3);
+}
+enum { HOME_RAIL_W = 220, HOME_ROWS_X = 244, HOME_ROWS_W = 520,
+       HOME_INSPECTOR_X = 812, HOME_INSPECTOR_W = 440, HOME_ROW_Y = 200,
+       HOME_ROW_STEP = 96, HOME_ROW_H = 84, HOME_OPEN_Y = 588, HOME_OPEN_H = 52 };
+
+static void draw_home(struct ui *ui, const struct exodus_home_nav *nav,
+                       const struct ui_row snapshot[9], Uint32 snapshot_at)
+{
+    unsigned page = exodus_home_page(nav);
+    if (page >= PAGE_COUNT) return;
+    char status[256];
+    snprintf(status, sizeof(status), "Battery: %.180s | Snapshot %lus",
+             snapshot[2].value, (unsigned long)((SDL_GetTicks() - snapshot_at) / 1000));
+    ui_background(ui);
+    ui_fill(ui, 0, 0, ui->width, ui->height, ui->background);
+    exodus_header(ui, "Home", status);
+    const int body_height = ui->height - UI_HEADER_HEIGHT - 60;
+    ui_fill(ui, 0, UI_HEADER_HEIGHT, HOME_RAIL_W, body_height, ui->panel);
+    ui_fill(ui, HOME_RAIL_W, UI_HEADER_HEIGHT, 1, body_height, exodus_visual_color(exd_obsidian.border));
+    ui_fill(ui, 788, UI_HEADER_HEIGHT + 24, 1, body_height - 48, exodus_visual_color(exd_obsidian.border));
+    static const exv_id roots[EXODUS_ROOT_COUNT] = {
+        EXV_FOLDER, EXV_DEVICE, EXV_TERMINAL, EXV_MACHINE, EXV_SETTINGS
+    };
+    for (unsigned n = 0; n < EXODUS_ROOT_COUNT; ++n) {
+        int y = UI_HEADER_HEIGHT + (int)n * body_height / EXODUS_ROOT_COUNT;
+        int h = (int)(n + 1) * body_height / EXODUS_ROOT_COUNT -
+                (int)n * body_height / EXODUS_ROOT_COUNT;
+        if (n == nav->root) ui_fill(ui, 0, y, HOME_RAIL_W, h, ui->focus);
+        if (n == nav->root && !nav->in_rows)
+            ui_outline(ui, 4, y + 4, HOME_RAIL_W - 8, h - 8, 6, 2, ui->selection);
+        int top = y + (h - EXD_ICON_NAV - TTF_FontHeight(ui->small) - 8) / 2;
+        exodus_visual_icon(ui, roots[n], (HOME_RAIL_W - EXD_ICON_NAV) / 2, top,
+                            EXD_ICON_NAV, EXD_ICON_NAV, n == nav->root ? ui->selection : ui->dim);
+        ui_text_centered(ui, ui->small, HOME_RAIL_W / 2, top + EXD_ICON_NAV + 8,
+                          exodus_roots[n].name, n == nav->root ? ui->text : ui->dim);
+    }
+    ui_text(ui, ui->large, HOME_ROWS_X, 102, exodus_roots[nav->root].name, ui->text);
+    ui_text_fit(ui, ui->small, HOME_ROWS_X, 154, HOME_ROWS_W,
+                 exodus_roots[nav->root].description, ui->dim, 0);
+    for (unsigned n = 0; n < exodus_roots[nav->root].count; ++n) {
+        unsigned current = exodus_roots[nav->root].pages[n];
+        int y = HOME_ROW_Y + (int)n * HOME_ROW_STEP;
+        int selected = n == nav->row[nav->root];
+        ui_rounded(ui, HOME_ROWS_X, y, HOME_ROWS_W, HOME_ROW_H, 6,
+                    selected ? ui->focus : ui->card);
+        if (selected && nav->in_rows)
+            ui_outline(ui, HOME_ROWS_X, y, HOME_ROWS_W, HOME_ROW_H, 6, 2, ui->selection);
+        exodus_visual_icon(ui, home_page_icon(current), HOME_ROWS_X + 14, y + 30,
+                            EXD_ICON_ROW, EXD_ICON_ROW, selected ? ui->selection : ui->dim);
+        ui_text_fit(ui, ui->normal, HOME_ROWS_X + 52, y + 10, HOME_ROWS_W - 88,
+                    exodus_pages[current].name, ui->text, 0);
+        ui_text_fit(ui, ui->small, HOME_ROWS_X + 52, y + 48, HOME_ROWS_W - 88,
+                    exodus_pages[current].description, ui->dim, 0);
+        exodus_visual_icon(ui, EXV_CHEVRON_RIGHT, HOME_ROWS_X + HOME_ROWS_W - 30, y + 32,
+                            20, 20, ui->dim);
+    }
+    ui_text(ui, ui->small, HOME_ROWS_X, 468, "System snapshot", ui->dim);
+    ui_text_fit(ui, ui->normal, HOME_ROWS_X, 502, HOME_ROWS_W, snapshot[0].value, ui->text, 0);
+    ui_text_fit(ui, ui->small, HOME_ROWS_X, 540, HOME_ROWS_W, snapshot[1].value, ui->dim, 0);
+    ui_text_fit(ui, ui->small, HOME_ROWS_X, 574, HOME_ROWS_W, snapshot[4].value, ui->dim, 0);
+    exodus_visual_icon(ui, EXV_EXODUS, HOME_INSPECTOR_X, 104, 64, 64, ui->selection);
+    ui_text(ui, ui->large, HOME_INSPECTOR_X + 80, 104, "EXODUS", ui->text);
+    ui_text_fit(ui, ui->small, HOME_INSPECTOR_X + 80, 148, HOME_INSPECTOR_W - 80,
+                "Shell 0.10.0 | Visual R02", ui->dim, 0);
+    ui_text_fit(ui, ui->normal, HOME_INSPECTOR_X, 210, HOME_INSPECTOR_W,
+                exodus_pages[page].name, ui->text, 0);
+    ui_text_wrapped(ui, ui->small, HOME_INSPECTOR_X, 252, HOME_INSPECTOR_W, 4,
+                     exodus_pages[page].description, ui->dim, 0);
+    ui_text_wrapped(ui, ui->small, HOME_INSPECTOR_X, 358, HOME_INSPECTOR_W, 8,
+                     home_page_detail(page), ui->text, 0);
+    ui_rounded(ui, HOME_INSPECTOR_X, HOME_OPEN_Y, HOME_INSPECTOR_W, HOME_OPEN_H, 6, ui->focus);
+    ui_text_centered(ui, ui->normal, HOME_INSPECTOR_X + HOME_INSPECTOR_W / 2,
+                      HOME_OPEN_Y + (HOME_OPEN_H - TTF_FontHeight(ui->normal)) / 2,
+                      "Open selected section", ui->text);
+    const struct ui_hint hints[] = {
+        {UI_A, nav->in_rows ? "A: Open" : "A: Sections"}, {UI_PLUS, "+: Control Center"},
+        {UI_X, "X: Refresh"}, {UI_B, nav->in_rows ? "B: Roots" : "B: Exit"}
+    };
+    ui_footer(ui, hints, 4);
 }
 
+static int home_open_page(struct ui *ui, const char *catalog, unsigned page)
+{
+    /* The same upstream handlers own validation, confirmation and handoff. */
+    if (page == PAGE_EXIT) return 1;
+    if (page == PAGE_LIBRARY || page == PAGE_APPLICATIONS)
+        return show_library(ui, catalog, page == PAGE_APPLICATIONS ? SECTION_APPLICATIONS : SECTION_LIBRARY);
+    if (page == PAGE_SETTINGS) { show_settings(ui); return 0; }
+    if (page == PAGE_RUNTIME) return open_windows_runtime(ui);
+    if (page == PAGE_TERMINAL || page == PAGE_SSH) return open_tool(ui, &exodus_pages[page]);
+    return 0;
+}
+static int inside(int x, int y, int left, int top, int width, int height)
+{
+    return x >= left && y >= top && x - left < width && y - top < height;
+}
 static void show_home(struct ui *ui, const char *catalog)
 {
-    size_t selection = 0;
+    struct exodus_home_nav navigation = {0};
+    struct ui_row snapshot[9];
+    settings_snapshot(snapshot);
+    Uint32 snapshot_at = SDL_GetTicks();
     ui_start_screen(ui);
     while (ui_begin_frame(ui)) {
         struct ui_input input;
         int changed_screen = 0;
         while (ui_poll(ui, &input)) {
-            if (input.button == UI_B) return;
+            unsigned request = PAGE_COUNT;
+            if (input.button == UI_B) {
+                if (exodus_home_back(&navigation)) return;
+                continue;
+            }
             if (input.button == UI_PLUS) {
                 show_control_center(ui);
                 changed_screen = 1;
                 break;
             }
-            if (input.button == UI_UP) selection = exodus_page_move(selection, -1);
-            if (input.button == UI_DOWN) selection = exodus_page_move(selection, 1);
-            if (input.button != UI_A) continue;
-            if (selection == PAGE_EXIT) return;
-            if (selection == PAGE_LIBRARY || selection == PAGE_APPLICATIONS) {
-                if (show_library(ui, catalog, selection==PAGE_APPLICATIONS ? SECTION_APPLICATIONS : SECTION_LIBRARY)) return;
-            } else if (selection == PAGE_SETTINGS) {
-                show_settings(ui);
-            } else if (selection == PAGE_RUNTIME) {
-                if (open_windows_runtime(ui)) return;
-            } else if (open_tool(ui, &exodus_pages[selection])) return;
+            if (input.button == UI_X) {
+                settings_snapshot(snapshot); snapshot_at = SDL_GetTicks(); continue;
+            }
+            if (input.button == UI_UP) exodus_home_step(&navigation, -1);
+            if (input.button == UI_DOWN) exodus_home_step(&navigation, 1);
+            if (input.button == UI_LEFT) navigation.in_rows = 0;
+            if (input.button == UI_RIGHT) navigation.in_rows = 1;
+            if (input.button == UI_A) request = exodus_home_activate(&navigation);
+            if (input.touch == UI_TOUCH_TAP) {
+                const int body_height = ui->height - UI_HEADER_HEIGHT - 60;
+                if (body_height > 0 && inside(input.x, input.y, 0, UI_HEADER_HEIGHT, HOME_RAIL_W, body_height)) {
+                    unsigned root = (unsigned)(input.y - UI_HEADER_HEIGHT) * EXODUS_ROOT_COUNT / (unsigned)body_height;
+                    exodus_home_select_root(&navigation, root);
+                } else if (inside(input.x, input.y, HOME_INSPECTOR_X, HOME_OPEN_Y,
+                                  HOME_INSPECTOR_W, HOME_OPEN_H)) {
+                    request = exodus_home_page(&navigation); /* Separate explicit Open control. */
+                } else {
+                    for (unsigned row = 0; row < exodus_roots[navigation.root].count; ++row)
+                        if (inside(input.x, input.y, HOME_ROWS_X, HOME_ROW_Y + (int)row * HOME_ROW_STEP,
+                                    HOME_ROWS_W, HOME_ROW_H)) exodus_home_select_row(&navigation, row);
+                }
+            }
+            if (request >= PAGE_COUNT) continue;
+            if (home_open_page(ui, catalog, request)) return;
             changed_screen = 1;
             break;
         }
         if (!ui->running) break;
         if (changed_screen) {
+            settings_snapshot(snapshot); snapshot_at = SDL_GetTicks();
             ui_start_screen(ui);
             continue;
         }
-        draw_home(ui, selection);
+        draw_home(ui, &navigation, snapshot, snapshot_at);
         ui_present(ui);
         ui_wait(ui);
     }
@@ -512,6 +634,7 @@ int main(int argc, char **argv)
         return 1;
     }
     SDL_SetWindowTitle(ui.window, "EXODUS");
+    exodus_visual_init(&ui);
     if (native_mode) {
         char detail[640], result[256];
         snprintf(detail,sizeof(detail),"Target: %s\n%s",exodus_route_name(native_route),native_id);
@@ -522,11 +645,15 @@ int main(int argc, char **argv)
         }
     } else if (smoke) {
         if (!ui_begin_frame(&ui)) {
+            exodus_visual_shutdown(&ui);
             ui_quit(&ui);
             free(font);
             return 1;
         }
-        draw_home(&ui, 0);
+        struct exodus_home_nav navigation = {0};
+        struct ui_row snapshot[9];
+        settings_snapshot(snapshot);
+        draw_home(&ui, &navigation, snapshot, SDL_GetTicks());
         ui_present(&ui);
         puts("EXODUS standalone donor UI frame rendered");
     } else if (library_mode) {
@@ -535,6 +662,7 @@ int main(int argc, char **argv)
     } else {
         show_home(&ui, shell_mode ? argv[3] : "sdmc:/ulaunch/exodus-catalog.json");
     }
+    exodus_visual_shutdown(&ui);
     ui_quit(&ui);
     free(font);
     return exit_status;

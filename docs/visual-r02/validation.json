@@ -1,0 +1,584 @@
+{
+  "schema": 1,
+  "source_gate_sha256": "3f0935881da6d19b8e3fcde36d4f82b0500469c47d1e6c08d7e39aae97d275d9",
+  "source_base_commit": "eb12bbad256535212c3a5b8760a8f7698a9d80b5",
+  "source_base_tree": "0a02122f2317c9fcd7d0807385740d0ec7cb2e11",
+  "donor_commit": "adc0b52284e9e57d18808427a770a2a162c76bf0",
+  "application_source_changed_after_gate": false,
+  "system_install": false,
+  "hardware_operations": false,
+  "switch_execution": "NOT_RUN",
+  "host": {
+    "source_gate_sha256": "3f0935881da6d19b8e3fcde36d4f82b0500469c47d1e6c08d7e39aae97d275d9",
+    "base_commit": "eb12bbad256535212c3a5b8760a8f7698a9d80b5",
+    "donor_commit": "adc0b52284e9e57d18808427a770a2a162c76bf0",
+    "system_install": false,
+    "hardware_operations": false,
+    "steps": [
+      {
+        "name": "host-toolchain",
+        "argv": [
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/wrappers/cc",
+          "--version"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/source",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 0.00395250809378922,
+        "log": "host-toolchain.log",
+        "log_sha256": "4dc9a4e32fd9e06d42fb307688c59d6d889f0ff90ce034cbefed21b0d451fd81"
+      },
+      {
+        "name": "host-pkg-versions",
+        "argv": [
+          "pkg-config",
+          "--modversion",
+          "sdl2",
+          "SDL2_ttf",
+          "libpng",
+          "libturbojpeg"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/source",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 0.003984201932325959,
+        "log": "host-pkg-versions.log",
+        "log_sha256": "c76dcf6802e5b10dbbce18f890476d324e7d171a3c3de37e30d67a2b9e774593"
+      },
+      {
+        "name": "navigation-build",
+        "argv": [
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/wrappers/cc",
+          "-std=c11",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "exodus/home/corkdeck/test_visual_navigation.c",
+          "-o",
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-output/test-visual-navigation"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/source",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 0.16432990483008325,
+        "log": "navigation-build.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "navigation-test",
+        "argv": [
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-output/test-visual-navigation"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-output",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 0.001758306985720992,
+        "log": "navigation-test.log",
+        "log_sha256": "e79a90e22033bed2c4ec5d08e7bfeec01ce29a6e1205db6e703a26eeaa1c5fe0"
+      },
+      {
+        "name": "host-build",
+        "argv": [
+          "sh",
+          "exodus/home/corkdeck/build-host.sh",
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/donor",
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-output/exodus-shell"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/source",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 24.323671150952578,
+        "log": "host-build.log",
+        "log_sha256": "de7a017370d31ae66a170ee4056ce19b1221a42cc0b81e8c47acb870d78fc167"
+      },
+      {
+        "name": "host-smoke",
+        "argv": [
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-output/exodus-shell",
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-deps/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+          "--smoke"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-output",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 0.2145890339743346,
+        "log": "host-smoke.log",
+        "log_sha256": "66ee297db5260ba829e893db55c7617598b1b9941f0466a6f1310aed93dcf229"
+      },
+      {
+        "name": "host-native-unavailable",
+        "argv": [
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-output/exodus-shell",
+          "--native-target",
+          "switch",
+          "010000000000abcd"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-output",
+        "exit_code": 1,
+        "timed_out": false,
+        "expected_exit_code": 1,
+        "elapsed_seconds": 0.032506411196663976,
+        "log": "host-native-unavailable.log",
+        "log_sha256": "c3ac445701c7cc49a1354211516c5c85abd38edee812e6783d7e04fd403a868e"
+      },
+      {
+        "name": "host-invalid-target",
+        "argv": [
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-output/exodus-shell",
+          "--native-target",
+          "homebrew",
+          "../bad.nro"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-output",
+        "exit_code": 2,
+        "timed_out": false,
+        "expected_exit_code": 2,
+        "elapsed_seconds": 0.01606339099816978,
+        "log": "host-invalid-target.log",
+        "log_sha256": "778464062a335f8113d1b4bdfdf1fb89bc0a6e35734a734a4e6acee629919607"
+      },
+      {
+        "name": "host-native-observe",
+        "argv": [
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-output/exodus-shell",
+          "--native-observe"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-output",
+        "exit_code": 1,
+        "timed_out": false,
+        "expected_exit_code": 1,
+        "elapsed_seconds": 0.01600916893221438,
+        "log": "host-native-observe.log",
+        "log_sha256": "4859169603c1211c2fc34b4fd3bd4a91901f3dda498d6182b86ca6b9090f907a"
+      }
+    ],
+    "exit_code": 0,
+    "resumed_binary_sha256": "ba1c2e3a1f78749bcc23d5d3c6430ec55cfe0bd43ab10d4ffd73f96bb66836b5",
+    "runtime_correction": "Private pulseaudio library directory added; libatomic1 completed in owned sysroot. No application source or binary changed.",
+    "artifacts": [
+      {
+        "file": "test-visual-navigation",
+        "bytes": 16440,
+        "sha256": "19ae1d9fa39f36099f1b33afef244287e4cf845fea67d865c7648a5a3b8fea5b"
+      },
+      {
+        "file": "exodus-shell",
+        "bytes": 490344,
+        "sha256": "ba1c2e3a1f78749bcc23d5d3c6430ec55cfe0bd43ab10d4ffd73f96bb66836b5"
+      }
+    ]
+  },
+  "nro": {
+    "source_gate_sha256": "3f0935881da6d19b8e3fcde36d4f82b0500469c47d1e6c08d7e39aae97d275d9",
+    "base_commit": "eb12bbad256535212c3a5b8760a8f7698a9d80b5",
+    "donor_commit": "adc0b52284e9e57d18808427a770a2a162c76bf0",
+    "system_install": false,
+    "hardware_operations": false,
+    "device_execution": "NOT_RUN",
+    "steps": [
+      {
+        "name": "nro-toolchain",
+        "argv": [
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "--version"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/source",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 0.003749046940356493,
+        "log": "nro-toolchain.log",
+        "log_sha256": "66e985f52a428afcc8801398030cb9db09bc322005a7b975f75dfcb382fc6f0c"
+      },
+      {
+        "name": "nro-pkg-versions",
+        "argv": [
+          "pkg-config",
+          "--modversion",
+          "sdl2",
+          "SDL2_ttf",
+          "libpng",
+          "libturbojpeg"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/source",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 0.06403883709572256,
+        "log": "nro-pkg-versions.log",
+        "log_sha256": "1da84d642cfea6f2452cbd8643e9e10a4e5cd195b92a669717bbd5f51a60f2e0"
+      },
+      {
+        "name": "nro-pkg-flags",
+        "argv": [
+          "pkg-config",
+          "--cflags",
+          "--static",
+          "--libs",
+          "sdl2",
+          "SDL2_ttf",
+          "libpng",
+          "libturbojpeg"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/source",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 0.06443019793368876,
+        "log": "nro-pkg-flags.log",
+        "log_sha256": "8b7396c9e1fe4dd15cea7ccde386817fc35810db0773596921f7e1e971c092e7"
+      },
+      {
+        "name": "nro-repro-build",
+        "argv": [
+          "sh",
+          "exodus/home/corkdeck/verify-repro.sh",
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/source",
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/donor",
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-output"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/source",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 52.65338712395169,
+        "log": "nro-repro-build.log",
+        "log_sha256": "eda3b109d8870abad4835385abf252d4fdfe11ba7c3b7cfe625aa8bdc3a801fa"
+      },
+      {
+        "name": "nro-checker-build",
+        "argv": [
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/wrappers/cc",
+          "-std=c11",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "exodus/home/corkdeck/check_shell_nro.c",
+          "exodus/runtime/autorun_probe.c",
+          "-o",
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-output/check-shell-nro"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/source",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 0.1647594019304961,
+        "log": "nro-checker-build.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "nro-structure",
+        "argv": [
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-output/check-shell-nro",
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-output/exodus-shell.nro"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-output",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 0.0018314109183847904,
+        "log": "nro-structure.log",
+        "log_sha256": "ebdc9d72c06f5f263986c6dd95300c95dc2bebcf4c857fcdeae3256e85354477"
+      },
+      {
+        "name": "nro-structure-negative",
+        "argv": [
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-output/check-shell-nro",
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-output/magic-only-invalid.nro"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-output",
+        "exit_code": 1,
+        "timed_out": false,
+        "expected_exit_code": 1,
+        "elapsed_seconds": 0.00169309601187706,
+        "log": "nro-structure-negative.log",
+        "log_sha256": "9939b1a7c72cff5de41caef36f6ca7ed7b01214bf1dee305d17a5efa4e80e5c4"
+      },
+      {
+        "name": "nro-release-metadata",
+        "argv": [
+          "/usr/bin/python3",
+          "exodus/home/corkdeck/check-release-nro.py",
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-output/exodus-shell.nro"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/source",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 0.06424536206759512,
+        "log": "nro-release-metadata.log",
+        "log_sha256": "beea399485a01bf2e18937a40b7a25858a68babd700aef5fe492dcf5c08cb376"
+      },
+      {
+        "name": "nro-elf-headers",
+        "argv": [
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/devkitA64/bin/aarch64-none-elf-readelf",
+          "-h",
+          "-l",
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-output/exodus-shell.elf"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-output",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 0.004010886885225773,
+        "log": "nro-elf-headers.log",
+        "log_sha256": "3ef0651e56c4ae90779125bb87dc52107ee147da1aeaf12d533b37773139dcba"
+      },
+      {
+        "name": "nro-linked-symbols",
+        "argv": [
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm",
+          "--defined-only",
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-output/exodus-shell.elf"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-output",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 0.03214649809524417,
+        "log": "nro-linked-symbols.log",
+        "log_sha256": "0c6f72ee8d16312542a5e7cc1f8166e4ded363f75f26dee857da2039d012185b"
+      }
+    ],
+    "environment": {
+      "DEVKITPRO": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro",
+      "DEVKITA64": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/devkitA64",
+      "JSON_INCLUDE": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-deps/usr/include/nlohmann",
+      "PKG_CONFIG_LIBDIR": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/portlibs/switch/lib/pkgconfig:/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/portlibs/switch/share/pkgconfig",
+      "SOURCE_DATE_EPOCH": "0",
+      "TMPDIR": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/tmp"
+    },
+    "pkg_config_wrapper_sha256": "d71081f24b8c43e6ee7c16db9573a79aeff4f7a640413ee0efe6687e64041881",
+    "sdk_receipt_sha256": "5c4bba5b8e92a7857cc6eeacc257b22bb5d0bdd0c0f1225b2f6e40ad278a77b2",
+    "compiler_sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "symbols": {
+      "required_present": [
+        "exodus_draw_focus_frame",
+        "exodus_visual_icon",
+        "exv_cache_get"
+      ],
+      "forbidden_absent": [
+        "ui_animated_border",
+        "border_arc",
+        "border_tint"
+      ]
+    },
+    "artifacts": [
+      {
+        "file": "exodus-shell.elf",
+        "bytes": 21952728,
+        "sha256": "225396740d60e79ea2989510194a0a70c4e7c3f4d4153952af37d987325b00da"
+      },
+      {
+        "file": "exodus-shell.nro",
+        "bytes": 9465912,
+        "sha256": "6e04317abcfa9237a06195c093f534c1725d40f1235a6abab3a12d8c5dd41b28"
+      }
+    ],
+    "warnings": {
+      "count": 96,
+      "lines": [
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:255:9: warning: missing initializer for member 'HipcSpecialHeader::padding' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_send_statics' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_send_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_recv_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_exch_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_recv_statics' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::send_pid' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_copy_handles' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_move_handles' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_send_statics' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_send_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_recv_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_exch_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_recv_statics' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::send_pid' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_copy_handles' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_move_handles' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/cmif.h:187:9: warning: missing initializer for member 'CmifDomainInHeader::num_in_objects' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/cmif.h:187:9: warning: missing initializer for member 'CmifDomainInHeader::data_size' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/cmif.h:187:9: warning: missing initializer for member 'CmifDomainInHeader::padding' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/cmif.h:187:9: warning: missing initializer for member 'CmifDomainInHeader::token' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_send_statics' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_send_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_recv_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_exch_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_data_words' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_recv_statics' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::send_pid' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_copy_handles' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_move_handles' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_send_statics' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_send_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_recv_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_exch_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_data_words' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_recv_statics' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::send_pid' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_copy_handles' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_move_handles' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../services/caps.h:215:70: warning: missing initializer for member 'CapsAlbumFileDateTime::hour' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../services/caps.h:215:70: warning: missing initializer for member 'CapsAlbumFileDateTime::minute' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../services/caps.h:215:70: warning: missing initializer for member 'CapsAlbumFileDateTime::second' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../services/caps.h:215:70: warning: missing initializer for member 'CapsAlbumFileDateTime::id' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../services/caps.h:220:70: warning: missing initializer for member 'CapsAlbumFileDateTime::hour' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../services/caps.h:220:70: warning: missing initializer for member 'CapsAlbumFileDateTime::minute' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../services/caps.h:220:70: warning: missing initializer for member 'CapsAlbumFileDateTime::second' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../services/caps.h:220:70: warning: missing initializer for member 'CapsAlbumFileDateTime::id' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../applets/error.h:142:25: warning: missing initializer for member 'ErrorCode::desc' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:255:9: warning: missing initializer for member 'HipcSpecialHeader::padding' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_send_statics' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_send_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_recv_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_exch_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_recv_statics' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::send_pid' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_copy_handles' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_move_handles' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_send_statics' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_send_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_recv_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_exch_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_recv_statics' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::send_pid' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_copy_handles' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_move_handles' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/cmif.h:187:9: warning: missing initializer for member 'CmifDomainInHeader::num_in_objects' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/cmif.h:187:9: warning: missing initializer for member 'CmifDomainInHeader::data_size' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/cmif.h:187:9: warning: missing initializer for member 'CmifDomainInHeader::padding' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/cmif.h:187:9: warning: missing initializer for member 'CmifDomainInHeader::token' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_send_statics' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_send_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_recv_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_exch_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_data_words' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_recv_statics' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::send_pid' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_copy_handles' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_move_handles' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_send_statics' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_send_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_recv_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_exch_buffers' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_data_words' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_recv_statics' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::send_pid' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_copy_handles' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/sf/hipc.h:264:94: warning: missing initializer for member 'HipcMetadata::num_move_handles' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../services/caps.h:215:70: warning: missing initializer for member 'CapsAlbumFileDateTime::hour' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../services/caps.h:215:70: warning: missing initializer for member 'CapsAlbumFileDateTime::minute' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../services/caps.h:215:70: warning: missing initializer for member 'CapsAlbumFileDateTime::second' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../services/caps.h:215:70: warning: missing initializer for member 'CapsAlbumFileDateTime::id' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../services/caps.h:220:70: warning: missing initializer for member 'CapsAlbumFileDateTime::hour' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../services/caps.h:220:70: warning: missing initializer for member 'CapsAlbumFileDateTime::minute' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../services/caps.h:220:70: warning: missing initializer for member 'CapsAlbumFileDateTime::second' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../services/caps.h:220:70: warning: missing initializer for member 'CapsAlbumFileDateTime::id' [-Wmissing-field-initializers]",
+        "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/nro-sdk/opt/devkitpro/libnx/include/switch/services/../applets/error.h:142:25: warning: missing initializer for member 'ErrorCode::desc' [-Wmissing-field-initializers]"
+      ]
+    },
+    "exit_code": 0,
+    "elapsed_seconds": 53.25312799378298
+  },
+  "capture": {
+    "source_gate_sha256": "3f0935881da6d19b8e3fcde36d4f82b0500469c47d1e6c08d7e39aae97d275d9",
+    "surface": "synthetic host SDL dummy",
+    "not_switch_or_nro_execution": true,
+    "hardware_operations": false,
+    "input_injection": false,
+    "production_source_changed": false,
+    "steps": [
+      {
+        "name": "host-capture-build",
+        "argv": [
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/wrappers/cc",
+          "-std=c11",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-fPIC",
+          "-shared",
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/capture_sdl_frame.c",
+          "-o",
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-output/capture-sdl-frame.so",
+          "-ldl",
+          "-I/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-deps/usr/include",
+          "-I/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-deps/usr/include/SDL2",
+          "-D_REENTRANT",
+          "-L/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-deps/usr/lib/x86_64-linux-gnu",
+          "-lSDL2"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/source",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 0.7658548201434314,
+        "log": "host-capture-build.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "host-capture",
+        "argv": [
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-output/exodus-shell",
+          "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-deps/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+          "--smoke"
+        ],
+        "cwd": "/srv/mirbi/memory/projects/exoboot-visual-20261217-3eb8805d/exodus-build/host-output",
+        "exit_code": 0,
+        "timed_out": false,
+        "expected_exit_code": 0,
+        "elapsed_seconds": 0.264641541056335,
+        "log": "host-capture.log",
+        "log_sha256": "89ce5d39c93aa856316f3561abeb8ff1a465a96f24d30be912d1cb6a159a87b9"
+      }
+    ],
+    "exit_code": 0,
+    "tested_binary_sha256": "ba1c2e3a1f78749bcc23d5d3c6430ec55cfe0bd43ab10d4ffd73f96bb66836b5",
+    "image": {
+      "file": "exodus-r02-smoke.bmp",
+      "bytes": 3686522,
+      "sha256": "4c1b9e7386998c444b710afa0fbbe4ad9cee02b5612e447be5d602e0928e2dae",
+      "width": 1280,
+      "height": 720
+    },
+    "hook_source_sha256": "c3b730dfd71b555b27947da11bdbd7afcba4b26124b7feaab6fe221be4be5fab",
+    "hook_binary_sha256": "c4628e315d66c68ae226f672126cc73ef323d28eb1d05f5067bb02e482527035"
+  },
+  "png": {
+    "file": "host-synthetic.png",
+    "sha256": "0c1d5326eab2ae1f033c42d4a70aa517bbfd5a2d77f249ce9674f15655b99193",
+    "bytes": 74667,
+    "pixel_identical_to_bmp": true
+  },
+  "transferred_evidence": {
+    "files": [
+      {
+        "file": "exodus-r02-build-evidence.tar.gz",
+        "bytes": 328575,
+        "sha256": "7bd9a5f260ba5edf57b14cbf359b2c76ff98bba2edab8eafeb39a9e56e7e168e"
+      },
+      {
+        "file": "Exodus.nro.gz",
+        "bytes": 4023019,
+        "sha256": "912f9efd4ec19a60f237c9b6f09a6e530f0577c22d255648436a094cbd08c6c3"
+      },
+      {
+        "file": "deliverables/visual-r02/experimental/Exodus.nro",
+        "bytes": 9465912,
+        "sha256": "6e04317abcfa9237a06195c093f534c1725d40f1235a6abab3a12d8c5dd41b28"
+      }
+    ],
+    "evidence_files_verified": 75,
+    "base_commit": "eb12bbad256535212c3a5b8760a8f7698a9d80b5",
+    "base_tree": "0a02122f2317c9fcd7d0807385740d0ec7cb2e11"
+  }
+}

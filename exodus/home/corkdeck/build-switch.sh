@@ -79,6 +79,7 @@ set -- "-ffile-prefix-map=$(pwd -P)=/usr/src/exodus-build/working-directory" \
 arch="-march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE"
 for file in "$here/settings_preview.c" "$here/windows_pe.c" "$here/../../runtime/autorun_probe.c" \
     "$here/focus_adapter.c" "$here/focus_indicator.c" \
+    "$here/visual_presenter.c" "$here/visual_r02/design/exoboot-ui-r02/native/vector_cache.c" \
     "$src/launcher_ui.c" "$src/launcher_audio.c" "$src/launcher_svg.c" "$src/launcher_image.c"; do
     object="$(basename "$file").o"
     run_with_pkg_config_flags "$tmp/compile.flags" "$cc" \

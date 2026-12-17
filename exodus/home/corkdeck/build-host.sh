@@ -22,6 +22,7 @@ pkg-config --libs "$@" > "$tmp/link.rsp"
 src="$tmp/corkdeck-donor/horizon-wine/source"
 json_include="${JSON_INCLUDE:-/usr/include/nlohmann}"
 for file in "$here/settings_preview.c" "$here/focus_adapter.c" "$here/focus_indicator.c" \
+    "$here/visual_presenter.c" "$here/visual_r02/design/exoboot-ui-r02/native/vector_cache.c" \
     "$here/../../runtime/autorun_probe.c" "$src/launcher_ui.c" "$src/launcher_audio.c" \
     "$src/launcher_svg.c" "$src/launcher_image.c"; do
     "${CC:-cc}" -std=gnu11 -O2 -Wall -Wextra -I "$src" \

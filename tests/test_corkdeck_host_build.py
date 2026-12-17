@@ -19,6 +19,7 @@ class CorkdeckHostBuildTests(unittest.TestCase):
             root = Path(directory)
             shell = root / "exodus/home/corkdeck"
             catalog = root / "exodus/home/ulaunch"
+            visual_native = shell / "visual_r02/design/exoboot-ui-r02/native"
             runtime = root / "exodus/runtime"
             donor = root / "donor"
             donor_source = donor / "horizon-wine/source"
@@ -26,7 +27,7 @@ class CorkdeckHostBuildTests(unittest.TestCase):
             include = libraries / "include"
             lib = libraries / "lib"
             pc = lib / "pkgconfig"
-            for path in (shell, catalog, runtime, donor_source, include, pc):
+            for path in (shell, catalog, runtime, donor_source, include, pc, visual_native):
                 path.mkdir(parents=True)
 
             script = shell / HOST_BUILD.name
@@ -41,6 +42,14 @@ class CorkdeckHostBuildTests(unittest.TestCase):
                 *(donor_source / f"launcher_{name}.c" for name in ("ui", "audio", "svg", "image")),
             ):
                 path.touch()
+            # Require both presentation objects without loading SDL or production UI code.
+            (shell / "visual_presenter.c").write_text(
+                "int vector_fixture(void);\nint visual_fixture(void) { return vector_fixture() - 13; }\n",
+                encoding="utf-8",
+            )
+            (visual_native / "vector_cache.c").write_text(
+                "int vector_fixture(void) { return 13; }\n", encoding="utf-8",
+            )
             (shell / "settings_preview.c").write_text(
                 "#include <fixture.h>\nint measured(void) { return dependency() - 7; }\n", encoding="utf-8",
             )
@@ -48,8 +57,10 @@ class CorkdeckHostBuildTests(unittest.TestCase):
                 "int refresh_fixture() { return 11; }\n", encoding="utf-8",
             )
             (shell / "library_catalog.cpp").write_text(
-                'extern "C" int measured(void);\nint refresh_fixture();\n'
-                'int main() { return measured() || refresh_fixture() != 11; }\n', encoding="utf-8",
+                'extern "C" int measured(void);\nextern "C" int visual_fixture(void);\n'
+                'int refresh_fixture();\n'
+                'int main() { return measured() || refresh_fixture() != 11 || visual_fixture(); }\n',
+                encoding="utf-8",
             )
             (include / "fixture.h").write_text("int dependency(void);\n", encoding="utf-8")
             dependency = root / "dependency.c"
