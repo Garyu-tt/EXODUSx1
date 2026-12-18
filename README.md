@@ -1,120 +1,85 @@
-<div align="center">
+[**English**](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
 
-# EXODUS x1
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/exodus-banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/brand/exodus-banner-light.svg">
+  <img alt="EXODUS" src="docs/assets/brand/exodus-banner-light.svg" width="100%">
+</picture>
 
-**Nintendo Switch как полноценная портативная игровая система.**
+**A Nintendo Switch operating-environment research project, built on the history of 4IFIR.**
 
-Экспериментальная двухъядерная архитектура ОС: Horizon + FreeBSD.
+[Documentation](docs/README.md) · [Status](docs/public/STATUS.md) · [Roadmap](docs/public/ROADMAP.md) · [Credits](docs/public/CREDITS.md)
 
-На основе **4IFIR 2.7 от [Cooler3D](https://t.me/Cooler3D)**
+## Why I am developing EXODUS
 
-[English](docs_en/README_ENG.MD) · [Архитектура](#архитектура-tumor) · [Статус](#статус-разработки) · [Документация](#документация) · [Благодарности](#благодарности)
+I want a portable system that preserves native Switch applications while giving other software a coherent place to run. The long-term design explores Horizon and a resident FreeBSD environment, explicit ownership of hardware resources, a shared application library and desktop/gaming sessions. Those are engineering goals with separate acceptance gates.
 
-</div>
+I am **Mirbi (Garyu-tt)**, the author of the current EXODUS concept and architectural direction. **[Cooler3D](https://t.me/Cooler3D) created 4IFIR**, the project on which this repository grew. Its code, documentation, contributors and component licenses remain part of the project; the current direction does not replace their authorship.
 
-> [!IMPORTANT]
-> Проект находится в активной разработке (feature freeze: интеграция, исправления и приёмка). Это не готовая прошивка. Результаты CI, QEMU и референсной FreeBSD не доказывают работу на физической Nintendo Switch. Не устанавливайте экспериментальные сборки как повседневную систему.
+## Current scope
 
-## Концепция
+Snapshot: **19 December 2026**, default `main` at [`eb12bbad`](https://github.com/Garyu-tt/EXODUSx1/commit/eb12bbad256535212c3a5b8760a8f7698a9d80b5). The default branch, stacked draft integrations and physical acceptance are distinct.
 
-EXODUS превращает оригинальную Nintendo Switch в универсальную игровую платформу. Вместо отказа от Horizon OS проект сохраняет её нативный бэкенд и наращивает вокруг него самостоятельную операционную среду.
+| Area | Present evidence and boundary |
+| --- | --- |
+| Kernel Bridge R01–R07 | Integrated host-reference contracts, admission, providers, process lifecycle, supervisor, shell and bounded compositor. [Accepted integration #340](https://github.com/Garyu-tt/EXODUSx1/pull/340), [source](tools/kernel_bridge/) |
+| Application library | Steam/homebrew/CorkDeck catalog import and guarded launch adapters. A catalog entry does not prove installation, compatibility or successful execution. [Catalog guide](exodus/README.md) |
+| Standalone shell | SDL host preview and Switch NRO build path using a pinned CorkDeck donor. A build or host frame is not console acceptance. [Shell guide](exodus/home/corkdeck/README.md) |
+| New shared presentation | [Draft #428](https://github.com/Garyu-tt/EXODUSx1/pull/428) brings Exoboot R02 vectors and navigation to the standalone Home screen; its evidence is host/build validation, with physical acceptance still open. |
+| Resident FreeBSD / dual-OS operation | Research and draft integrations. Concurrent Horizon/FreeBSD operation, SSH during a native game, GPU/HID handover and recovery on physical Switch remain unconfirmed here. [Status](docs/public/STATUS.md) |
 
-- **Gaming Mode:** настоящий Steam и Gamescope как целевой основной интерфейс, а не имитация Big Picture.
-- **Desktop Mode:** KDE Plasma, полноценный рабочий стол, переключение без перезагрузки как цель.
-- **Единая библиотека:** установленные игры Switch, homebrew, Steam и совместимые PC-приложения с отдельными провайдерами исполнения.
-- **Управление:** нативный FreeBSD OpenSSH, службы, сеть, pkg/Ports; SSH должен оставаться доступным во время нативной игры.
-- **Эффективность:** общие ресурсы без лишних копий, сжатие страниц, дедупликация и измеряемые профили нагрузки.
+Steam, Gamescope, KDE Plasma and compatible PC software are targets, not a shipping compatibility claim. QEMU, native FreeBSD reference systems and host tests each demonstrate their own bounded scope. [Evidence ledger](docs/public/STATUS.md).
 
-## Архитектура Tumor
+## Architecture and ownership
 
-Horizon загружается первым. Цель Tumor (Опухоль) — сохранить минимально необходимый Horizon для нативных приложений и аппаратных сервисов, а управление и пользовательскую среду передать настоящему резидентному ядру FreeBSD. Это не dual boot и не BSD-совместимый слой homebrew.
+The Tumor design aims to retain Horizon as a native application and hardware-service backend while a resident FreeBSD kernel owns the broader environment. It is an architectural direction, not a demonstrated physical dual-OS deployment. [Architecture decision #103](https://github.com/Garyu-tt/EXODUSx1/issues/103).
 
-```mermaid
-flowchart TD
-    BOOT[Horizon boot] --> MED[Tumor coexistence / mediation]
-    MED --> HOS[Horizon native backend]
-    MED --> BSD[Resident FreeBSD kernel]
-    BSD --> SVC[OpenSSH / rc.d / pkg / networking]
-    BSD --> UI[Steam Gaming Mode / Gamescope]
-    UI <--> KDE[KDE Plasma]
-    UI --> LIB[Unified library]
-    KDE --> LIB
-    LIB --> ROUTE[Capability-aware launch router]
-    ROUTE --> BR[Tumor Bridge / AMP]
-    ROUTE --> RUNTIME[Compatible BSD / Steam runtime]
-    BR <--> HOS
-    SVC --> BR
-    HOS --> HW[Tegra X1 / RAM / GPU / HID / storage]
-    BSD --> ARB[Resource arbitration]
-    ARB --> HW
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/exodus-architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/brand/exodus-architecture-light.svg">
+  <img alt="EXODUSx1: architecture" src="docs/assets/brand/exodus-architecture-light.svg" width="100%">
+</picture>
+
+Implementation and integration boundaries; the linked status record identifies the evidence.
+
+| Boundary | Source or design record |
+| --- | --- |
+| Platform admission and versioned service contracts | [Kernel Bridge R01](docs/exodus/KERNEL_BRIDGE_R01.md), [R02 admission](docs/exodus/KERNEL_BRIDGE_R02.md) |
+| Process lifecycle, supervision and shell | [R04](docs/exodus/KERNEL_BRIDGE_R04.md), [R05](docs/exodus/KERNEL_BRIDGE_R05.md), [R06](docs/exodus/KERNEL_BRIDGE_R06.md) |
+| Presentation | [R07 compositor](docs/exodus/KERNEL_BRIDGE_R07.md): bounded in-process surfaces; no claim of KWin, Wayland or GPU acceleration |
+| Native frontends and library routing | [uLaunch adapter](exodus/home/ulaunch/README.md), [CorkDeck shell](exodus/home/corkdeck/README.md) |
+| Memory research | [EX-005](exodus/memory/README.md): measured codec fixtures do not establish extra console RAM or higher FPS |
+
+## Explore on a host
+
+Start with the existing graph and portable compositor checks. These need Node.js and a C11 compiler; they do not install firmware.
+
+```sh
+git clone https://github.com/Garyu-tt/EXODUSx1.git
+cd EXODUSx1
+node tools/kernel_bridge/kernel_bridge.mjs --test
+cc -std=c11 -Wall -Wextra -Werror -pedantic tools/kernel_bridge/compositor_test.c -o /tmp/exodus-compositor-check
+/tmp/exodus-compositor-check
 ```
 
-*Схема показывает целевую архитектуру, а не подтверждённое физическое развёртывание.*
+The [SDL shell guide](exodus/home/corkdeck/README.md) lists its separate donor, libraries and font requirements. The [historical 4IFIR guides](docs/history/README_4IFIR_2_7.en.md) describe their original project; they are not instructions for installing the current experimental EXODUS environment.
 
-| Подсистема | Назначение |
-| --- | --- |
-| Horizon | Нативные приложения, собственный жизненный цикл процессов, драйверы и разрешённые аппаратные сервисы. |
-| FreeBSD | Управляющее ядро и userspace, службы, сеть, SSH, пакетный менеджер. |
-| Tumor Bridge / AMP | Версионированный межъядерный обмен, реестр возможностей, изоляция и явная передача ресурсов. |
-| ADSP / EL2 | Исследование размещения управляющего ядра на сопроцессоре, ARM32/ARM64 транспорта и исполнения на Cortex-A57; доступ к EL2 и физическая загрузка ещё требуют доказательств. |
-| Графика и ввод | Разграничение GPU, дисплея, HID, памяти и IRQ; освобождение ресурсов интерфейса при запуске игры. |
-| MultiDriver | Целевая совместимость аппаратных сервисов с явным владением устройствами; не готовый универсальный драйвер. |
+## Development philosophy
 
-Канонические решения: [#103 — архитектура](https://github.com/Garyu-tt/EXODUSx1/issues/103) · [#105 — порт компонентов SteamOS на FreeBSD](https://github.com/Garyu-tt/EXODUSx1/issues/105) · [#349 — граф аппаратной приёмки](https://github.com/Garyu-tt/EXODUSx1/pull/349).
+I develop the current EXODUS direction with active use of large language models and autonomous AI agents. I define the concept, architecture, requirements and acceptance criteria. Independent agents contribute implementation, research, optimization, debugging, tests and review. I invest substantial personal funds, computing resources and time in that process.
 
-## Статус разработки
+Quality means correctness, reproducibility and a working system. Experiments, automated tests and eventually physical trials must keep their actual scope visible. A passing host fixture cannot establish hardware coexistence. Human decisions, agent contributions and upstream authorship are recorded separately.
 
-Срез на **26 ноября 2026 года**. Различаем интегрированный код, экспериментальные ветки и аппаратную приёмку.
+## Part of a wider ecosystem
 
-| Направление | Состояние / доказательства |
-| --- | --- |
-| Kernel Bridge R01–R07 | Интегрирован host-reference стек: проверка допуска, интерфейс провайдеров, жизненный цикл процессов, supervisor, shell и compositor ([#340](https://github.com/Garyu-tt/EXODUSx1/pull/340)). |
-| FreeBSD / Tumor | Референсные загрузка, SSH, D-Bus и службы; дальнейшая интеграция графики и менеджера ([#105](https://github.com/Garyu-tt/EXODUSx1/issues/105)). |
-| AMP / ADSP | Исследовательские PR: межархитектурный транспорт, протокол запросов, совместимость сервисов и граф загрузки ([#349](https://github.com/Garyu-tt/EXODUSx1/pull/349), [#350](https://github.com/Garyu-tt/EXODUSx1/pull/350), [#351](https://github.com/Garyu-tt/EXODUSx1/pull/351)). |
-| EL2 / Cortex-A57 | Экспериментальные QEMU-фикстуры: исключения, stage-2 MMU, контексты EL1, NEON, таймеры и SMP ([#352](https://github.com/Garyu-tt/EXODUSx1/pull/352)–[#361](https://github.com/Garyu-tt/EXODUSx1/pull/361)); статус каждого PR проверяется отдельно. |
-| Steam / KDE / PC-игры | Порт upstream-компонентов и исследования ABI/CPU/GPU; полноценный Steam, KDE и Proton на физической Switch пока не подтверждены. |
-| Библиотека | Офлайн-импорт Steam, homebrew и CorkDeck, маршрутизация нативного запуска; наличие в каталоге не означает совместимость. |
-| Память и хранилище | Экспериментальные lossless-кодеки, integrity checks, дедупликация и EVCS; прирост FPS и объём доступной памяти на консоли не измерены. |
-| Физическая Switch | Главный P0-барьер: одновременная работа обоих ядер, SSH во время игры, передача GPU/HID, сохранения и восстановление. |
+[Exoboot](https://github.com/Garyu-tt/exoboot) develops boot and recovery; [Skrillex](https://github.com/Garyu-tt/skrillex) develops machine-code translation; [ExoUI](https://github.com/Garyu-tt/ExoUI) develops shared native visual components. Together they inform the longer-term Exodus direction in the [Mirbi ecosystem](https://github.com/Garyu-tt/Garyu-tt).
 
-[Issues](https://github.com/Garyu-tt/EXODUSx1/issues) · [Pull requests](https://github.com/Garyu-tt/EXODUSx1/pulls) · [CI / Actions](https://github.com/Garyu-tt/EXODUSx1/actions) · [История main](https://github.com/Garyu-tt/EXODUSx1/commits/main/)
+The Exoboot/Skrillex Linux experiments do not establish this repository's Horizon/FreeBSD coexistence. Each integration needs its own pinned inputs, ownership contracts and physical evidence. The immediate work is to close existing review and acceptance gaps before broader desktop and gaming claims. [Roadmap](docs/public/ROADMAP.md).
 
-## Память и единая библиотека
+## Credits and component licenses
 
-[EX-005](exodus/memory/README.md) исследует сжатие доступных CPU страниц размером 4 КиБ с возвратом к исходному формату для несжимаемых данных. Примеры полезной нагрузки: 8 байт для нулевой страницы, 41 байт для однородной RGBA8 и 9 или 17 байт для подходящих повторяющихся текселей. Это частные примеры без служебных метаданных, а не обещание увеличения RAM/VRAM.
+Cooler3D and the 4IFIR community retain their original credit. The inherited work of Atmosphère, Hekate, libnx, RetroNX, Ultrahand, uLaunch, CorkDeck/Autorun and other contributors is documented in [Credits](docs/public/CREDITS.md), the [original license ledger](docs/LICENSES.md) and [Third-party notices](docs/public/THIRD_PARTY_NOTICES.md).
 
-[EVCS (#133)](https://github.com/Garyu-tt/EXODUSx1/issues/133) нацелен на одну физическую копию контента там, где это допускает бэкенд, автоматическое обнаружение игр и проверяемую маршрутизацию запуска. Прямой запуск архивов NSP/XCI не считается реализованным без подтверждённого разрешённого нативного пути.
+There is no single new license grant for the entire tree. The shell's GPL-2.0-only terms, the prepared donor notices and each component's existing terms remain in place. EXODUS is independent of Nintendo, Valve and FreeBSD.
 
-## Безопасность
-
-[Nintendo Safe Mode](docs/NINTENDO_SAFE_MODE.md) исключает интеграцию Nintendo eShop, Nintendo Account и Nintendo Switch Online. Неизвестные и рискованные возможности запрещаются по умолчанию. Это снижение риска, а не гарантия отсутствия бана. Используйте только законно полученный контент; сохраняйте резервные копии и проверяемый путь восстановления.
-
-## Документация
-
-- [Каталог и инструменты EXODUS](exodus/README.md)
-- [Подсистема памяти и воспроизводимые тесты](exodus/memory/README.md)
-- [Архитектура Tumor](https://github.com/Garyu-tt/EXODUSx1/issues/103) · [SteamOS / FreeBSD](https://github.com/Garyu-tt/EXODUSx1/issues/105) · [EVCS](https://github.com/Garyu-tt/EXODUSx1/issues/133)
-- [Пакетный менеджмент](https://github.com/Garyu-tt/EXODUSx1/issues/87) · [Политика безопасности](docs/NINTENDO_SAFE_MODE.md)
-
-<details>
-<summary>Оригинальная документация 4IFIR (историческая)</summary>
-
-Эти материалы относятся к исходному 4IFIR, а не к установке EXODUS и не подтверждают её совместимость.
-
-[Оригинальный русский README](https://github.com/Garyu-tt/EXODUSx1/blob/22c97ba2de582cbd266b960cd207c8e7be3e0912/README.md) · [Оригинальный английский README](https://github.com/Garyu-tt/EXODUSx1/blob/a000dba9cd71da1568134f6308bb67bc439f8506/docs_en/README_ENG.MD)
-
-[Latitude UI](docs/LATITUDE_UI.md) · [4IFIR installation / Установка](docs/INSTAL_4IFIR.md) · [Updates / Обновления](docs/OTHER_INSTRUCTION.md) · [Overclocking / Разгон](docs/OVERCLOKING.md) · [Suitable frequencies / Частоты](docs/SUITABLE_FREQUENCIES.md) · [4IFIR Wizard](docs/4IFIR_WIZARD.md) · [Wizard guide](docs/WIZARD_GUIDE.md) · [Basic setup / Базовая настройка](docs/BASE_WIZARD_GUIDE.md) · [Undervolt](docs/WIZARD_GUIDE_UV.md) · [RAM](docs/WIZARD_GUIDE_RAM.md) · [EMC Magician](docs/EMC_MAGICIAN.md) · [Modules / Модули](docs/MODULES_4IFIR.md) · [Composition / Состав](docs/COMPOSITION_4IFIR.md) · [Graphics patches / Графические патчи](docs/CHEATS_AND_PATCHES.md) · [Troubleshooting / Решение проблем](docs/PROBLEM.md)
-
-[Telegram 4IFIR](https://t.me/kf4fr/48074) · [Обновления 4IFIR](https://t.me/kf4fr/98339) · [4IFIR checker](https://github.com/rashevskyv/4ifir-checker/releases)
-
-</details>
-
-## Благодарности
-
-**[Cooler3D](https://t.me/Cooler3D)** — оригинальный создатель 4IFIR, фундаментального проекта, на основе которого вырос EXODUS. Отдельная благодарность Cooler3D и всему сообществу 4IFIR.
-
-Разработка EXODUS: [Garyu-tt](https://github.com/Garyu-tt) и контрибьюторы.
-
-Спасибо сообществам Atmosphère, Hekate, libnx, RetroNX, Ultrahand, FreeBSD, KDE, Gamescope и другим разработчикам открытого ПО. [Лицензии и исходные благодарности](docs/LICENSES.md). Компоненты сохраняют свои лицензии и уведомления об авторстве.
-
-EXODUS — независимый проект, не официальный продукт Nintendo, Valve или FreeBSD.
+[Issues](https://github.com/Garyu-tt/EXODUSx1/issues) · [Open PRs](https://github.com/Garyu-tt/EXODUSx1/pulls) · [Actions](https://github.com/Garyu-tt/EXODUSx1/actions) · [Releases](https://github.com/Garyu-tt/EXODUSx1/releases)

@@ -1,0 +1,18 @@
+{
+  "repository": "Garyu-tt/EXODUSx1",
+  "description": "Nintendo Switch system research, derived from Cooler3D's 4IFIR: Horizon/FreeBSD references, resource ownership and long-term operating-environment experiments.",
+  "homepage": "https://github.com/Garyu-tt",
+  "topics": [
+    "nintendo-switch",
+    "systems-programming",
+    "freebsd",
+    "operating-system",
+    "research",
+    "exodus",
+    "4ifir"
+  ],
+  "social_preview": "docs/assets/brand/exodus-social.svg",
+  "upload_png_sha256": "3ec1afe42c4620592671c7282446981b4ce25953258daba13d67441785fb8a00",
+  "application_status": "prepared; final application recorded in the presentation PR",
+  "visibility": "public"
+}
