@@ -1,0 +1,33 @@
+{
+  "project": "exodus",
+  "assets": [
+    {
+      "path": "docs/assets/brand/exodus-banner-dark.svg",
+      "sha256": "5d243261e3316d5190cc54078730edcd7d6ca227185bd469c19ffbfb9b8e4f2f"
+    },
+    {
+      "path": "docs/assets/brand/exodus-logo-dark.svg",
+      "sha256": "81091068ee237b33fc1edb6b62fa7fc9ffd8c3b81972652e3ef730adceca2b2f"
+    },
+    {
+      "path": "docs/assets/brand/exodus-architecture-dark.svg",
+      "sha256": "c40797e8316c805765857dde50f61b7ca9c8a94f99133126dc72d27a9ebce2dc"
+    },
+    {
+      "path": "docs/assets/brand/exodus-banner-light.svg",
+      "sha256": "fbdc7686ff716f8436812a64b87f9dda37f4726ed615b5ebac59d5ce46c0da7e"
+    },
+    {
+      "path": "docs/assets/brand/exodus-logo-light.svg",
+      "sha256": "42828bf5cf0a63670898b79bc73a5d5f60ae9afb327aa6509f971a71301e371d"
+    },
+    {
+      "path": "docs/assets/brand/exodus-architecture-light.svg",
+      "sha256": "73a2f769709c409c4d4f1093ab41037e97684e88a9cfc13dcedc9fc9dee32a1b"
+    },
+    {
+      "path": "docs/assets/brand/exodus-social.svg",
+      "sha256": "080adf246abd152ed39ddce130b02180a484a4720d3676021c529eb86616700e"
+    }
+  ]
+}
